@@ -5,38 +5,31 @@ from PIL import Image
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import LabelEncoder
 
-
 # Dataset path
 DATASET_PATH = "RawData/Quantum Satellite Image Classifier"
 
 # Image size
 IMAGE_SIZE = (64, 64)
 
+# Load dataset
 
 def load_dataset():
-
     X = []
     y = []
-
     classes = sorted(os.listdir(DATASET_PATH))
-
-    print("Loading EuroSAT dataset...")
+    print("Loading EuroSAT dataset....")
 
     for class_name in classes:
-
         class_path = os.path.join(DATASET_PATH, class_name)
 
         if not os.path.isdir(class_path):
             continue
-
         print("Loading class:", class_name)
 
         for image_name in os.listdir(class_path):
-
             image_path = os.path.join(class_path, image_name)
 
             try:
-
                 # Load image
                 image = Image.open(image_path)
 
@@ -73,6 +66,7 @@ def load_dataset():
 
     return X, y
 
+# Prepare dataset for training and testing
 
 def prepare_dataset():
 
@@ -105,7 +99,5 @@ def prepare_dataset():
 
     return X_train, X_test, y_train, y_test, encoder
 
-
 if __name__ == "__main__":
-
     X_train, X_test, y_train, y_test, encoder = prepare_dataset()
