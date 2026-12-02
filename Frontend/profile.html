@@ -1,0 +1,341 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile | Quantum Satellite Image Classifier</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            color: #ffffff;
+            background:
+                radial-gradient(circle at 12% 15%, rgba(103, 58, 183, 0.35), transparent 35%),
+                radial-gradient(circle at 85% 80%, rgba(0, 188, 212, 0.25), transparent 35%),
+                linear-gradient(135deg, #080d24, #111b3e, #091a35);
+        }
+
+        /* BACK BUTTON */
+
+        .top-bar {
+            padding: 22px 5%;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .back-btn {
+            padding: 11px 25px;
+            color: #67e8f9;
+            background: rgba(34, 211, 238, 0.08);
+            border: 1px solid rgba(103, 232, 249, 0.5);
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            color: #071426;
+            background: linear-gradient(100deg, #22d3ee, #818cf8);
+            box-shadow: 0 0 25px rgba(34, 211, 238, 0.4);
+            transform: translateY(-3px);
+        }
+
+        /* MAIN CONTAINER */
+
+        .main-container {
+            width: 90%;
+            max-width: 1250px;
+            min-height: 76vh;
+            margin: 15px auto 40px;
+            padding: 55px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 60px;
+
+            background: linear-gradient(
+                135deg,
+                rgba(25, 35, 78, 0.92),
+                rgba(10, 31, 60, 0.88)
+            );
+
+            border: 1px solid rgba(103, 232, 249, 0.3);
+            border-radius: 25px;
+
+            box-shadow:
+                0 25px 70px rgba(0, 0, 0, 0.4),
+                0 0 35px rgba(59, 130, 246, 0.08);
+
+            backdrop-filter: blur(20px);
+        }
+
+        /* LEFT SECTION */
+
+        .project-section {
+            flex: 1;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .logo {
+            width: 155px;
+            height: 155px;
+            margin: 0 auto 30px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6366f1, #06b6d4, #8b5cf6);
+            border: 3px solid rgba(165, 243, 252, 0.8);
+
+            box-shadow:
+                0 0 25px rgba(34, 211, 238, 0.4),
+                0 0 55px rgba(99, 102, 241, 0.3);
+
+            font-size: 70px;
+        }
+
+        .project-section h1 {
+            font-size: 32px;
+            line-height: 1.5;
+            letter-spacing: 2px;
+            color: #f1f5ff;
+        }
+
+        .project-section h1 span {
+            background: linear-gradient(90deg, #22d3ee, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .project-section p {
+            margin-top: 18px;
+            color: #8da9d9;
+            font-size: 13px;
+            letter-spacing: 4px;
+            font-weight: 700;
+        }
+
+        .project-line {
+            width: 115px;
+            height: 4px;
+            margin: 25px auto;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #22d3ee, #6366f1, #c084fc);
+            box-shadow: 0 0 15px rgba(34, 211, 238, 0.5);
+        }
+
+        /* RIGHT SECTION */
+
+        .pages-section {
+            flex: 1;
+            max-width: 440px;
+            padding: 35px;
+            border-left: 1px solid rgba(103, 232, 249, 0.25);
+        }
+
+        .pages-section h2 {
+            margin-bottom: 25px;
+            color: #67e8f9;
+            font-size: 24px;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+        }
+
+        .nav-links a {
+            display: flex;
+            align-items: center;
+            padding: 14px 18px;
+
+            color: #d3def8;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+
+            background: linear-gradient(
+                110deg,
+                rgba(59, 130, 246, 0.12),
+                rgba(139, 92, 246, 0.08)
+            );
+
+            border: 1px solid rgba(129, 140, 248, 0.2);
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ffffff;
+            background: linear-gradient(100deg, #2563eb, #7c3aed);
+            border-color: #67e8f9;
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+            transform: translateX(7px);
+        }
+
+        /* LOGOUT */
+
+        .logout-btn {
+            width: 100%;
+            margin-top: 30px;
+            padding: 15px;
+
+            color: #ffb4c4;
+            background: linear-gradient(
+                100deg,
+                rgba(225, 29, 72, 0.15),
+                rgba(190, 24, 93, 0.15)
+            );
+
+            border: 1px solid rgba(251, 113, 133, 0.5);
+            border-radius: 10px;
+
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .logout-btn:hover {
+            color: white;
+            background: linear-gradient(100deg, #e11d48, #be185d);
+            box-shadow: 0 0 25px rgba(225, 29, 72, 0.3);
+            transform: translateY(-3px);
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 850px) {
+            .main-container {
+                flex-direction: column;
+                padding: 35px 20px;
+                gap: 30px;
+            }
+
+            .project-section {
+                width: 100%;
+            }
+
+            .pages-section {
+                width: 100%;
+                max-width: 500px;
+                border-left: none;
+                border-top: 1px solid rgba(103, 232, 249, 0.25);
+                padding: 30px 10px 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-container {
+                width: 94%;
+                padding: 25px 15px;
+            }
+
+            .project-section h1 {
+                font-size: 23px;
+            }
+
+            .logo {
+                width: 115px;
+                height: 115px;
+                font-size: 52px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- BACK BUTTON -->
+
+    <div class="top-bar">
+        <button class="back-btn" onclick="goBack()">
+            ← Back
+        </button>
+    </div>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-container">
+
+        <!-- LEFT: LOGO AND PROJECT NAME -->
+
+        <section class="project-section">
+
+            <div class="logo">🛰️</div>
+
+            <h1>
+                QUANTUM <span>SATELLITE</span><br>
+                IMAGE CLASSIFIER
+            </h1>
+
+            <div class="project-line"></div>
+
+            <p>QUANTUM TECHNOLOGY</p>
+
+        </section>
+
+        <!-- RIGHT: PROJECT PAGE LINKS -->
+
+        <section class="pages-section">
+
+            <div class="nav-links">
+
+                <a href="dashboard.html">▦ &nbsp; Dashboard</a>
+                <a href="about.html">◈ &nbsp; About</a>
+                <a href="classification.html">▣ &nbsp; Classification</a>
+                <a href="results.html">◉ &nbsp; Results</a>
+                <a href="model_comparison.html">⇄ &nbsp; Model Comparison</a>
+                <a href="evaluation.html">▤ &nbsp; Evaluation</a>
+                <a href="contact.html">✉ &nbsp; Contact</a>
+
+            </div>
+
+            <button class="logout-btn" onclick="logout()">
+                ⇥ &nbsp; LOGOUT
+            </button>
+
+        </section>
+
+    </main>
+
+    <script>
+
+        function goBack() {
+            if (window.history.length > 1) {
+                window.history.back();
+            } else {
+                window.location.href = "dashboard.html";
+            }
+        }
+
+        function logout() {
+            const confirmLogout = confirm(
+                "Are you sure you want to logout?"
+            );
+
+            if (confirmLogout) {
+                window.location.href = "login.html";
+            }
+        }
+
+    </script>
+
+</body>
+</html>

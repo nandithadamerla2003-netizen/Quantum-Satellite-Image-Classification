@@ -1,0 +1,438 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Satellite Image Classifier</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(ellipse at 15% 15%, #24206b 0%, transparent 40%),
+                radial-gradient(ellipse at 85% 85%, #064e75 0%, transparent 40%),
+                linear-gradient(135deg, #070b20, #101638, #071d35);
+            color: white;
+        }
+
+        /* TOP NAVIGATION BAR */
+
+        .navbar {
+            width: 100%;
+            height: 75px;
+            padding: 0 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            background: rgba(7, 13, 35, 0.8);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(50, 190, 255, 0.25);
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 17px;
+
+            border: 1px solid transparent;
+            border-radius: 9px;
+
+            background: transparent;
+            color: #cbd5e1;
+
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .nav-btn:hover,
+        .nav-btn.active {
+            color: #22e2f5;
+            background: rgba(34, 211, 238, 0.1);
+            border-color: rgba(34, 211, 238, 0.35);
+            box-shadow: 0 0 15px rgba(34, 211, 238, 0.1);
+        }
+
+        .nav-icon {
+            font-size: 17px;
+        }
+
+        /* BACK BUTTON */
+
+        .back-btn {
+            padding: 11px 22px;
+            border: 1px solid #526caa;
+            border-radius: 9px;
+
+            background: linear-gradient(110deg, #283c78, #174f83);
+            color: white;
+
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: linear-gradient(110deg, #536dfe, #08c8e8);
+            border-color: #22d3ee;
+            transform: translateY(-2px);
+        }
+
+        /* MAIN CONTENT */
+
+        .container {
+            width: 100%;
+            max-width: 1150px;
+            min-height: calc(100vh - 75px);
+            margin: auto;
+            padding: 50px 25px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 65px;
+        }
+
+        /* LOGIN BOX */
+
+        .login-section {
+            width: 420px;
+            flex-shrink: 0;
+            padding: 45px 38px;
+
+            background: rgba(15, 25, 58, 0.75);
+            backdrop-filter: blur(20px);
+
+            border: 1px solid rgba(72, 190, 255, 0.45);
+            border-radius: 22px;
+
+            box-shadow:
+                0 0 25px rgba(0, 183, 255, 0.12),
+                0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .login-section h2 {
+            font-size: 32px;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #aab9df;
+            font-size: 15px;
+            margin-bottom: 38px;
+        }
+
+        .input-group {
+            margin-bottom: 23px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: #d6e5ff;
+            font-size: 14px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px 16px;
+            background: rgba(5, 12, 35, 0.8);
+            border: 1px solid #344d80;
+            border-radius: 10px;
+            color: white;
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .input-group input::placeholder {
+            color: #8294bb;
+        }
+
+        .input-group input:focus {
+            border-color: #16d9f5;
+            box-shadow: 0 0 14px rgba(22, 217, 245, 0.25);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            margin-top: 12px;
+            border: none;
+            border-radius: 10px;
+
+            background: linear-gradient(100deg, #536dfe, #287cf5, #08c8e8);
+            color: white;
+
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+
+            box-shadow: 0 6px 22px rgba(27, 148, 255, 0.3);
+        }
+
+        .login-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 201, 255, 0.4);
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 28px;
+            color: #aab9df;
+            font-size: 14px;
+        }
+
+        .register-link a {
+            color: #22e2f5;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        /* PROJECT NAME */
+
+        .project-section {
+            flex: 1;
+            text-align: center;
+        }
+
+        .project-section h1 {
+            font-size: clamp(36px, 4.3vw, 58px);
+            line-height: 1.3;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-shadow: 0 0 25px rgba(67, 169, 255, 0.25);
+        }
+
+        .project-section h1 span {
+            background: linear-gradient(90deg, #28e2f5, #6e9dff, #bd83ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .project-line {
+            width: 120px;
+            height: 4px;
+            margin: 30px auto 0;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #22d3ee, #6578ff, #b36aff);
+            box-shadow: 0 0 18px rgba(34, 211, 238, 0.5);
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 850px) {
+            .container {
+                flex-direction: column-reverse;
+                gap: 45px;
+            }
+
+            .login-section {
+                width: 100%;
+                max-width: 420px;
+            }
+
+            .project-section h1 {
+                font-size: 38px;
+            }
+
+            .navbar {
+                padding: 0 15px;
+            }
+
+            .nav-left {
+                gap: 3px;
+            }
+
+            .nav-btn {
+                padding: 9px;
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .navbar {
+                height: auto;
+                min-height: 70px;
+                flex-wrap: wrap;
+                gap: 10px;
+                padding: 12px;
+            }
+
+            .nav-left {
+                flex-wrap: wrap;
+            }
+
+            .nav-btn {
+                font-size: 11px;
+                padding: 8px;
+            }
+
+            .back-btn {
+                padding: 9px 12px;
+            }
+
+            .login-section {
+                padding: 32px 24px;
+            }
+
+            .project-section h1 {
+                font-size: 29px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- TOP NAVIGATION -->
+
+    <nav class="navbar">
+
+        <div class="nav-left">
+
+            <a href="profile.html" class="nav-btn">
+                <span class="nav-icon">👤</span> Profile
+            </a>
+
+            <a href="login.html" class="nav-btn active">
+                <span class="nav-icon">⌂</span> Login
+            </a>
+
+            <a href="register.html" class="nav-btn">
+                <span class="nav-icon">✚</span> Register
+            </a>
+
+            <a href="dashboard.html" class="nav-btn">
+                <span class="nav-icon">▦</span> Dashboard
+            </a>
+
+
+
+        </div>
+
+        <button class="back-btn" onclick="goBack()">
+            ← Back
+        </button>
+
+    </nav>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="container">
+
+        <!-- LOGIN BOX -->
+
+        <section class="login-section">
+
+            <h2>Welcome Back</h2>
+            <p class="subtitle">Sign in to continue</p>
+
+            <form id="loginForm">
+
+                <div class="input-group">
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="login-btn">
+                    Login
+                </button>
+
+            </form>
+
+            <div class="register-link">
+                Don't have an account?
+                <a href="register.html">Register</a>
+            </div>
+
+        </section>
+
+        <!-- PROJECT NAME -->
+
+        <section class="project-section">
+
+            <h1>
+                QUANTUM<br>
+                SATELLITE<br>
+                <span>IMAGE CLASSIFIER</span>
+            </h1>
+
+            <div class="project-line"></div>
+
+        </section>
+
+    </main>
+
+    <script>
+
+        // LOGIN FORM
+
+        document.getElementById("loginForm").addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value.trim();
+
+            if (email === "" || password === "") {
+                alert("Please enter email and password.");
+                return;
+            }
+
+            alert("Login authentication is not connected yet.");
+        });
+
+        // BACK BUTTON
+
+        function goBack() {
+            if (window.history.length > 1) {
+                window.history.back();
+            } else {
+                window.location.href = "index.html";
+            }
+        }
+
+    </script>
+
+</body>
+</html>

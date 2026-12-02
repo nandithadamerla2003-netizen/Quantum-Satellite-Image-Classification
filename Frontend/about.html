@@ -1,0 +1,603 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | Quantum Satellite Image Classifier</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            color: #e5e7eb;
+            background:
+                radial-gradient(circle at 15% 10%, #25205c 0, transparent 35%),
+                radial-gradient(circle at 90% 80%, #123b57 0, transparent 35%),
+                #080d1c;
+        }
+
+        /* Navigation */
+        .navbar {
+            min-height: 75px;
+            padding: 15px 4%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            background: rgba(12, 20, 42, 0.92);
+            border-bottom: 1px solid rgba(103, 232, 249, 0.18);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #67e8f9;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #4338ca, #0891b2);
+            font-size: 23px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 17px;
+        }
+
+        .nav-links a {
+            color: #aab5cc;
+            text-decoration: none;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #67e8f9;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .back-btn,
+        .refresh-btn {
+            padding: 10px 16px;
+            color: #67e8f9;
+            background: linear-gradient(
+                110deg,
+                rgba(34, 211, 238, 0.12),
+                rgba(99, 102, 241, 0.15)
+            );
+            border: 1px solid rgba(103, 232, 249, 0.4);
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover,
+        .refresh-btn:hover {
+            color: #071426;
+            background: linear-gradient(100deg, #22d3ee, #818cf8);
+            box-shadow: 0 0 20px rgba(34, 211, 238, 0.35);
+        }
+
+        /* Main Container */
+        .container {
+            width: 90%;
+            max-width: 1250px;
+            margin: 40px auto;
+        }
+
+        .page-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .page-heading small {
+            color: #67e8f9;
+            letter-spacing: 3px;
+            font-weight: 700;
+        }
+
+        .page-heading h1 {
+            margin: 15px 0;
+            font-size: clamp(26px, 4vw, 38px);
+            color: #fff;
+        }
+
+        .page-heading p {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        /* About Introduction */
+        .about-card {
+            padding: 35px;
+            border: 1px solid rgba(129, 140, 248, 0.25);
+            border-radius: 18px;
+            background: linear-gradient(
+                120deg,
+                rgba(49, 46, 129, 0.35),
+                rgba(8, 145, 178, 0.12)
+            );
+            margin-bottom: 25px;
+        }
+
+        .about-card h2 {
+            color: #67e8f9;
+            font-size: 21px;
+            margin-bottom: 18px;
+        }
+
+        .about-card p {
+            color: #b8c4d9;
+            font-size: 14px;
+            line-height: 1.9;
+            text-align: justify;
+        }
+
+        /* Section Titles */
+        .section-title {
+            margin: 35px 0 18px;
+            font-size: 20px;
+            color: #e0e7ff;
+        }
+
+        /* Objective Cards */
+        .objective-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .info-card {
+            padding: 25px;
+            border-radius: 14px;
+            border: 1px solid rgba(148, 163, 184, 0.17);
+            background: rgba(17, 27, 53, 0.78);
+            transition: 0.3s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(103, 232, 249, 0.55);
+            box-shadow: 0 10px 30px rgba(34, 211, 238, 0.08);
+        }
+
+        .info-icon {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .info-card h3 {
+            color: #67e8f9;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .info-card p {
+            color: #94a3b8;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* Technologies */
+        .technology-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .technology-card {
+            padding: 22px;
+            text-align: center;
+            border-radius: 12px;
+            background: rgba(17, 27, 53, 0.78);
+            border: 1px solid rgba(148, 163, 184, 0.17);
+        }
+
+        .technology-card h3 {
+            color: #67e8f9;
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+        .technology-card p {
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        /* Dataset */
+        .dataset-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+        }
+
+        .dataset-card {
+            padding: 22px 12px;
+            text-align: center;
+            border-radius: 12px;
+            background: rgba(17, 27, 53, 0.78);
+            border: 1px solid rgba(148, 163, 184, 0.17);
+        }
+
+        .dataset-card span {
+            display: block;
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .dataset-card h3 {
+            color: #e0e7ff;
+            font-size: 14px;
+        }
+
+        /* Model Information */
+        .model-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .model-box {
+            padding: 28px;
+            border-radius: 15px;
+            background: rgba(17, 27, 53, 0.85);
+            border: 1px solid rgba(103, 232, 249, 0.2);
+        }
+
+        .model-box h3 {
+            color: #67e8f9;
+            font-size: 19px;
+            margin-bottom: 14px;
+        }
+
+        .model-box p {
+            color: #aab5cc;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .model-tag {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 7px 12px;
+            border-radius: 20px;
+            color: #67e8f9;
+            background: rgba(34, 211, 238, 0.1);
+            border: 1px solid rgba(103, 232, 249, 0.25);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        footer {
+            margin-top: 50px;
+            padding: 22px;
+            text-align: center;
+            color: #64748b;
+            font-size: 12px;
+            border-top: 1px solid rgba(148, 163, 184, 0.12);
+        }
+
+        /* Responsive */
+        @media (max-width: 1000px) {
+            .navbar {
+                justify-content: center;
+            }
+
+            .technology-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .dataset-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .objective-grid,
+            .model-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dataset-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-card {
+                padding: 23px;
+            }
+        }
+
+        @media (max-width: 450px) {
+            .technology-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-actions {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+
+        <div class="brand">
+            <div class="brand-icon">🛰️</div>
+            <span>QUANTUM SATELLITE</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="profile.html">👤Profile</a>    
+            <a href="dashboard.html">Dashboard</a>
+            <a href="about.html" class="active">About</a>
+            <a href="classification.html">Classification</a>
+            <a href="results.html">Results</a>
+            <a href="model_comparison.html">Comparison</a>
+            <a href="evaluation.html">Evaluation</a>
+            <a href="contact.html">Contact</a>
+            
+        </div>
+
+        <div class="nav-actions">
+            <button class="back-btn" onclick="goBack()">← Back</button>
+            <button class="refresh-btn" onclick="refreshPage()">↻ Refresh</button>
+        </div>
+
+    </nav>
+
+    <main class="container">
+
+        <!-- Page Heading -->
+        <section class="page-heading">
+            <small>PROJECT INFORMATION</small>
+            <h1>ABOUT THE PROJECT</h1>
+            <p>Quantum-powered satellite image classification system</p>
+        </section>
+
+        <!-- Project Introduction -->
+        <section class="about-card">
+
+            <h2>Project Overview</h2>
+
+            <p>
+                The Quantum Satellite Image Classifier is a machine
+                learning project designed to classify satellite images
+                into different land-cover categories. The system uses
+                two classification approaches: Classical Support Vector
+                Machine (SVM) and Quantum Support Vector Machine
+                (QSVM). Both models are trained and evaluated using
+                satellite image data. The project applies quantum
+                computing concepts, including quantum feature maps
+                and quantum kernel methods, to explore their use in
+                image classification. The system provides image
+                predictions and performance comparisons between
+                classical and quantum models.
+            </p>
+
+        </section>
+
+        <!-- Project Objectives -->
+        <h2 class="section-title">Project Objectives</h2>
+
+        <section class="objective-grid">
+
+            <div class="info-card">
+                <div class="info-icon">🛰️</div>
+                <h3>Satellite Image Classification</h3>
+                <p>
+                    Identify and classify satellite images into
+                    five different land-cover categories.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <div class="info-icon">⚛️</div>
+                <h3>Quantum Computing</h3>
+                <p>
+                    Apply quantum feature mapping and quantum
+                    kernel techniques for image classification.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <div class="info-icon">📊</div>
+                <h3>Model Performance Analysis</h3>
+                <p>
+                    Evaluate and compare Classical SVM and
+                    Quantum SVM using performance metrics.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- Technologies -->
+        <h2 class="section-title">Technologies Used</h2>
+
+        <section class="technology-grid">
+
+            <div class="technology-card">
+                <h3>Python</h3>
+                <p>Programming Language</p>
+            </div>
+
+            <div class="technology-card">
+                <h3>Scikit-learn</h3>
+                <p>Classical Machine Learning</p>
+            </div>
+
+            <div class="technology-card">
+                <h3>Qiskit</h3>
+                <p>Quantum Computing Framework</p>
+            </div>
+
+            <div class="technology-card">
+                <h3>NumPy</h3>
+                <p>Numerical Processing</p>
+            </div>
+
+            <div class="technology-card">
+                <h3>OpenCV</h3>
+                <p>Image Processing</p>
+            </div>
+
+            <div class="technology-card">
+                <h3>FastAPI</h3>
+                <p>Backend API Framework</p>
+            </div>
+
+            <div class="technology-card">
+                <h3>HTML & CSS</h3>
+                <p>Frontend Development</p>
+            </div>
+
+            <div class="technology-card">
+                <h3>JavaScript</h3>
+                <p>Frontend Functionality</p>
+            </div>
+
+        </section>
+
+        <!-- Dataset -->
+        <h2 class="section-title">Dataset Information</h2>
+
+        <section class="about-card">
+
+            <h2>Satellite Image Dataset</h2>
+
+            <p>
+                The project dataset contains 1,500 satellite images
+                divided into five classes. Each image is processed
+                and resized to 64 × 64 pixels before being used
+                for model training and testing.
+            </p>
+
+        </section>
+
+        <section class="dataset-grid">
+
+            <div class="dataset-card">
+                <span>🌳</span>
+                <h3>Forest</h3>
+            </div>
+
+            <div class="dataset-card">
+                <span>🛣️</span>
+                <h3>Highway</h3>
+            </div>
+
+            <div class="dataset-card">
+                <span>🏭</span>
+                <h3>Industrial</h3>
+            </div>
+
+            <div class="dataset-card">
+                <span>🌾</span>
+                <h3>PermanentCrop</h3>
+            </div>
+
+            <div class="dataset-card">
+                <span>🌊</span>
+                <h3>River</h3>
+            </div>
+
+        </section>
+
+        <!-- Classification Models -->
+        <h2 class="section-title">Classification Models</h2>
+
+        <section class="model-grid">
+
+            <div class="model-box">
+
+                <h3>Classical SVM</h3>
+
+                <p>
+                    Classical Support Vector Machine is a supervised
+                    machine learning algorithm. It classifies images
+                    by finding a decision boundary between different
+                    image classes using extracted image features.
+                </p>
+
+                <span class="model-tag">CLASSICAL MACHINE LEARNING</span>
+
+            </div>
+
+            <div class="model-box">
+
+                <h3>Quantum SVM</h3>
+
+                <p>
+                    Quantum Support Vector Machine uses quantum
+                    feature maps and quantum kernel methods to
+                    calculate similarities between image feature
+                    vectors. It applies quantum computing concepts
+                    to the classification process.
+                </p>
+
+                <span class="model-tag">QUANTUM MACHINE LEARNING</span>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        Quantum Satellite Image Classifier |
+        Quantum Machine Learning Project
+    </footer>
+
+    <script>
+
+        // Back Button
+        function goBack() {
+            if (window.history.length > 1) {
+                window.history.back();
+            } else {
+                window.location.href = "dashboard.html";
+            }
+        }
+
+        // Refresh Button
+        function refreshPage() {
+            window.location.reload();
+        }
+
+    </script>
+
+</body>
+</html>
