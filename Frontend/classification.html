@@ -186,10 +186,10 @@ body {
 
 .top-actions button {
     padding: 10px 19px;
-    color: #ffffff;
-    border: none;
+    color: var(--muted);
+    border: 1px solid transparent;
     border-radius: 8px;
-    background: linear-gradient(110deg, #6948dc, #168ed8);
+    background: transparent;
     font-size: 12px;
     font-weight: 600;
     cursor: pointer;
@@ -197,10 +197,12 @@ body {
     transition: all 0.3s ease;
 }
 
-/* SHADE AND GLOW ONLY ON HOVER */
+/* COLOUR ONLY ON HOVER */
 
 .top-actions button:hover {
+    color: #ffffff;
     background: linear-gradient(110deg, #805ef0, #25b8ed);
+    border-color: rgba(66, 200, 255, 0.35);
     box-shadow: 0 7px 20px rgba(72, 150, 255, 0.4);
     transform: translateY(-2px);
 }
@@ -644,16 +646,10 @@ body {
                 <span>Evaluation</span>
             </a>
 
-            <a href="contact.html">
-                <span class="menu-icon">✉</span>
-                <span>Contact</span>
-            </a>
-
             <a href="profile.html">
-                <span class="menu-icon">♙</span>
+                <span class="menu-icon">👤</span>
                 <span>Profile</span>
             </a>
-
         </nav>
 
         <div class="sidebar-status">
@@ -672,7 +668,7 @@ body {
         <div class="topbar">
 
             <div class="breadcrumb">
-                Main Menu / <span>Classification</span>
+                <span>Classification</span>
             </div>
 
             <div class="top-actions">

@@ -1,0 +1,728 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Results | Quantum Satellite Image Classifier</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    background: #080d20;
+    color: #f3f4ff;
+    min-height: 100vh;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 260px;
+    background: #10162e;
+    border-right: 1px solid rgba(139, 92, 246, 0.18);
+    padding: 25px 18px;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    height: 100vh;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 8px 25px;
+    border-bottom: 1px solid #29304d;
+}
+
+.logo {
+    font-size: 32px;
+}
+
+.brand h2 {
+    font-size: 15px;
+    line-height: 1.5;
+    color: #ffffff;
+}
+
+.brand span {
+    color: #31d9f5;
+}
+
+.menu-title {
+    font-size: 11px;
+    color: #858da9;
+    margin: 28px 10px 13px;
+    letter-spacing: 2px;
+}
+
+.nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #aeb7d4;
+    padding: 13px 14px;
+    border-radius: 9px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #ffffff;
+    background: #25234c;
+}
+
+.nav-links a.active {
+    color: #ffffff;
+    background: linear-gradient(110deg, #7138d9, #3c5fdb);
+    box-shadow: 0 5px 18px rgba(102, 75, 220, 0.25);
+}
+
+.sidebar-status {
+    margin-top: auto;
+    padding: 16px;
+    border-radius: 12px;
+    background: #191f3b;
+    border: 1px solid #30375a;
+}
+
+.sidebar-status p {
+    font-size: 12px;
+    color: #aeb7d4;
+    margin-top: 7px;
+}
+
+.status-dot {
+    color: #38e6b0;
+}
+
+/* MAIN CONTENT */
+.main {
+    margin-left: 260px;
+    width: calc(100% - 260px);
+    padding: 25px 35px 40px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding-bottom: 23px;
+    border-bottom: 1px solid #252c49;
+}
+
+.breadcrumb {
+    color: #929bb9;
+    font-size: 13px;
+}
+
+.breadcrumb span {
+    color: #36d9f4;
+}
+
+.top-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.top-buttons button {
+    padding: 9px 17px;
+    border-radius: 8px;
+    border: 1px solid #39415e;
+    background: transparent;
+    color: #c5cce2;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.top-buttons button:hover {
+    background: linear-gradient(110deg, #7138d9, #3b62df);
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 4px 15px rgba(105, 77, 225, 0.35);
+}
+
+.page-heading {
+    margin: 30px 0 25px;
+}
+
+.page-heading h1 {
+    font-size: 29px;
+    margin-bottom: 9px;
+}
+
+.page-heading p {
+    color: #9da8c7;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* SUMMARY CARDS */
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.summary-card {
+    background: linear-gradient(145deg, #171e3b, #11172e);
+    border: 1px solid #303958;
+    border-radius: 14px;
+    padding: 22px;
+}
+
+.summary-card h3 {
+    font-size: 13px;
+    color: #aab4d2;
+    font-weight: 500;
+    margin-bottom: 13px;
+}
+
+.summary-card strong {
+    font-size: 28px;
+    color: #36d9f4;
+}
+
+.summary-card:nth-child(2) strong {
+    color: #a98aff;
+}
+
+.summary-card:nth-child(3) strong {
+    color: #43ddb3;
+}
+
+.summary-card p {
+    font-size: 11px;
+    color: #8490b1;
+    margin-top: 8px;
+}
+
+/* TABLE SECTION */
+.results-section {
+    background: #121a34;
+    border: 1px solid #2c3656;
+    border-radius: 15px;
+    padding: 23px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    font-size: 18px;
+}
+
+.section-heading p {
+    font-size: 12px;
+    color: #929fbd;
+    margin-top: 6px;
+}
+
+.filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.filters input,
+.filters select {
+    background: #0c142b;
+    border: 1px solid #394463;
+    color: #e8edff;
+    padding: 11px 13px;
+    border-radius: 8px;
+    outline: none;
+    font-size: 12px;
+}
+
+.filters input {
+    width: 210px;
+}
+
+.filters input:focus,
+.filters select:focus {
+    border-color: #9270f2;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 760px;
+}
+
+thead {
+    background: #202746;
+}
+
+th {
+    color: #b9c3e2;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 15px 12px;
+    text-align: left;
+}
+
+td {
+    padding: 15px 12px;
+    border-bottom: 1px solid #28314e;
+    font-size: 12px;
+    color: #d1d8ed;
+}
+
+tbody tr:hover {
+    background: rgba(120, 90, 210, 0.09);
+}
+
+.status {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+.correct {
+    color: #42e3b1;
+    background: rgba(54, 220, 170, 0.12);
+}
+
+.incorrect {
+    color: #ff858f;
+    background: rgba(255, 100, 120, 0.12);
+}
+
+.no-results {
+    text-align: center;
+    color: #929fbd;
+    padding: 25px;
+    display: none;
+}
+
+.results-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+    color: #929fbd;
+    font-size: 12px;
+}
+
+.results-footer button {
+    background: #29234f;
+    border: 1px solid #55458e;
+    color: #d9d0ff;
+    padding: 8px 13px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.results-footer button:hover {
+    background: #5135a0;
+    color: white;
+}
+
+footer {
+    text-align: center;
+    color: #7884a5;
+    font-size: 11px;
+    margin-top: 30px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 1000px) {
+    .sidebar {
+        width: 220px;
+    }
+
+    .main {
+        margin-left: 220px;
+        width: calc(100% - 220px);
+        padding: 22px;
+    }
+
+    .summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 700px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .layout {
+        display: block;
+    }
+
+    .sidebar-status {
+        margin-top: 20px;
+    }
+
+    .main {
+        margin-left: 0;
+        width: 100%;
+        padding: 18px;
+    }
+
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page-heading h1 {
+        font-size: 24px;
+    }
+
+    .filters input {
+        width: 100%;
+    }
+
+    .filters {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="logo">🛰️</div>
+            <h2>QUANTUM SATELLITE<br>
+            <span>IMAGE CLASSIFIER</span></h2>
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <nav class="nav-links">
+            <a href="dashboard.html">▦ &nbsp; Dashboard</a>
+            <a href="about.html">ⓘ &nbsp; About Project</a>
+            <a href="classification.html">◈ &nbsp; Classification</a>
+            <a href="results.html" class="active">▤ &nbsp; Results</a>
+            <a href="model_comparison.html">⇄ &nbsp; Model Comparison</a>
+            <a href="evaluation.html">▥ &nbsp; Evaluation</a>
+            <a href="profile.html">👤 &nbsp; Profile</a>
+        </nav>
+
+        <div class="sidebar-status">
+            <strong><span class="status-dot">●</span> System Status</strong>
+            <p>Quantum Classification System</p>
+            <p>Models available</p>
+        </div>
+
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <header class="topbar">
+
+            <div class="breadcrumb">
+                <span>Results</span>
+            </div>
+
+            <div class="top-buttons">
+                <button onclick="goBack()">← Back</button>
+                <button onclick="location.reload()">⟳ Refresh</button>
+            </div>
+
+        </header>
+
+        <section class="page-heading">
+            <h1>Classification Results</h1>
+            <p>
+                View and analyze the satellite image classification
+                predictions generated by both models.
+            </p>
+        </section>
+
+        <!-- SUMMARY -->
+        <section class="summary-grid">
+
+            <div class="summary-card">
+                <h3>Total Test Images</h3>
+                <strong>300</strong>
+                <p>Images in the test dataset</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Classical SVM Accuracy</h3>
+                <strong>71.00%</strong>
+                <p>Traditional machine learning model</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Quantum SVM Accuracy</h3>
+                <strong>78.33%</strong>
+                <p>Quantum machine learning model</p>
+            </div>
+
+        </section>
+
+        <!-- RESULTS TABLE -->
+        <section class="results-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Prediction Details</h2>
+                    <p>Search and filter satellite image predictions</p>
+                </div>
+
+                <div class="filters">
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search image name..."
+                        onkeyup="filterResults()">
+
+                    <select id="statusFilter" onchange="filterResults()">
+                        <option value="all">All Results</option>
+                        <option value="correct">Correct</option>
+                        <option value="incorrect">Incorrect</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="table-container">
+
+                <table id="resultsTable">
+
+                    <thead>
+                        <tr>
+                            <th>Image Name</th>
+                            <th>Actual Class</th>
+                            <th>Classical SVM</th>
+                            <th>Quantum SVM</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="resultsBody">
+
+                        <!-- Sample rows -->
+                        <tr data-status="correct">
+                            <td>Forest_001.jpg</td>
+                            <td>Forest</td>
+                            <td>Forest</td>
+                            <td>Forest</td>
+                            <td><span class="status correct">Correct</span></td>
+                        </tr>
+
+                        <tr data-status="incorrect">
+                            <td>Highway_002.jpg</td>
+                            <td>Highway</td>
+                            <td>Industrial</td>
+                            <td>Highway</td>
+                            <td><span class="status correct">Correct</span></td>
+                        </tr>
+
+                        <tr data-status="correct">
+                            <td>Industrial_003.jpg</td>
+                            <td>Industrial</td>
+                            <td>Industrial</td>
+                            <td>Industrial</td>
+                            <td><span class="status correct">Correct</span></td>
+                        </tr>
+
+                        <tr data-status="incorrect">
+                            <td>River_004.jpg</td>
+                            <td>River</td>
+                            <td>Forest</td>
+                            <td>River</td>
+                            <td><span class="status correct">Correct</span></td>
+                        </tr>
+
+                        <tr data-status="correct">
+                            <td>PermanentCrop_005.jpg</td>
+                            <td>PermanentCrop</td>
+                            <td>PermanentCrop</td>
+                            <td>PermanentCrop</td>
+                            <td><span class="status correct">Correct</span></td>
+                        </tr>
+
+                        <tr data-status="incorrect">
+                            <td>Forest_006.jpg</td>
+                            <td>Forest</td>
+                            <td>River</td>
+                            <td>Highway</td>
+                            <td><span class="status incorrect">Incorrect</span></td>
+                        </tr>
+
+                        <tr data-status="correct">
+                            <td>Highway_007.jpg</td>
+                            <td>Highway</td>
+                            <td>Highway</td>
+                            <td>Highway</td>
+                            <td><span class="status correct">Correct</span></td>
+                        </tr>
+
+                        <tr data-status="incorrect">
+                            <td>River_008.jpg</td>
+                            <td>River</td>
+                            <td>Industrial</td>
+                            <td>Forest</td>
+                            <td><span class="status incorrect">Incorrect</span></td>
+                        </tr>
+
+                        <tr data-status="correct">
+                            <td>Industrial_009.jpg</td>
+                            <td>Industrial</td>
+                            <td>Industrial</td>
+                            <td>Industrial</td>
+                            <td><span class="status correct">Correct</span></td>
+                        </tr>
+
+                        <tr data-status="correct">
+                            <td>PermanentCrop_010.jpg</td>
+                            <td>PermanentCrop</td>
+                            <td>Forest</td>
+                            <td>PermanentCrop</td>
+                            <td><span class="status correct">Correct</span></td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+                <div class="no-results" id="noResults">
+                    No matching results found.
+                </div>
+
+            </div>
+
+            <div class="results-footer">
+                <span id="resultCount">Showing 10 sample records</span>
+                <button onclick="resetFilters()">Reset Filters</button>
+            </div>
+
+        </section>
+
+        <footer>
+            Quantum Satellite Image Classifier | Classification Results
+        </footer>
+
+    </main>
+
+</div>
+
+<script>
+
+// BACK BUTTON
+function goBack() {
+    if (history.length > 1) {
+        history.back();
+    } else {
+        window.location.href = "dashboard.html";
+    }
+}
+
+// SEARCH AND FILTER
+function filterResults() {
+
+    const searchValue =
+        document.getElementById("searchInput").value.toLowerCase();
+
+    const statusValue =
+        document.getElementById("statusFilter").value;
+
+    const rows =
+        document.querySelectorAll("#resultsBody tr");
+
+    let visibleCount = 0;
+
+    rows.forEach(row => {
+
+        const imageName =
+            row.cells[0].textContent.toLowerCase();
+
+        const actualClass =
+            row.cells[1].textContent.toLowerCase();
+
+        const classical =
+            row.cells[2].textContent.toLowerCase();
+
+        const quantum =
+            row.cells[3].textContent.toLowerCase();
+
+        const rowStatus = row.getAttribute("data-status");
+
+        const matchesSearch =
+            imageName.includes(searchValue) ||
+            actualClass.includes(searchValue) ||
+            classical.includes(searchValue) ||
+            quantum.includes(searchValue);
+
+        const matchesStatus =
+            statusValue === "all" || rowStatus === statusValue;
+
+        if (matchesSearch && matchesStatus) {
+            row.style.display = "";
+            visibleCount++;
+        } else {
+            row.style.display = "none";
+        }
+
+    });
+
+    document.getElementById("resultCount").textContent =
+        "Showing " + visibleCount + " records";
+
+    document.getElementById("noResults").style.display =
+        visibleCount === 0 ? "block" : "none";
+}
+
+// RESET FILTERS
+function resetFilters() {
+
+    document.getElementById("searchInput").value = "";
+    document.getElementById("statusFilter").value = "all";
+
+    filterResults();
+}
+
+// INITIAL RESULT COUNT
+filterResults();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,577 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Account | Quantum Satellite Image Classifier</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #f3f4ff;
+    background:
+        radial-gradient(ellipse at 10% 15%, rgba(112,54,220,.38), transparent 32%),
+        radial-gradient(ellipse at 90% 12%, rgba(0,153,255,.30), transparent 30%),
+        radial-gradient(ellipse at 50% 90%, rgba(145,45,210,.25), transparent 38%),
+        linear-gradient(135deg,#050817 0%,#10102e 35%,#171039 65%,#07172d 100%);
+    background-attachment: fixed;
+}
+
+/* NAVIGATION BAR */
+
+.navbar {
+    min-height: 78px;
+    padding: 12px 4%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: rgba(5,8,25,.91);
+    border-bottom: 1px solid rgba(145,125,255,.25);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 5px 25px rgba(0,0,0,.22);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-logo {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    font-size: 23px;
+    background: linear-gradient(135deg,#7044dc,#168fce);
+    box-shadow: 0 5px 18px rgba(105,70,220,.35);
+}
+
+.brand-text {
+    font-size: 12px;
+    font-weight: 750;
+    line-height: 1.5;
+    letter-spacing: 1px;
+    color: #fff;
+}
+
+.brand-text span {
+    color: #6ddcff;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.nav-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 13px;
+    border-radius: 8px;
+    color: #b9c5e1;
+    background: transparent;
+    border: 1px solid transparent;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.nav-btn:hover {
+    color: #fff;
+    background: linear-gradient(110deg,#7044dc,#168fce);
+    border-color: rgba(160,145,255,.45);
+    box-shadow: 0 5px 17px rgba(104,70,220,.30);
+    transform: translateY(-1px);
+}
+
+/* MAIN LAYOUT */
+
+.main-container {
+    min-height: calc(100vh - 78px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+/* REGISTRATION CARD */
+
+.register-card {
+    width: 100%;
+    max-width: 470px;
+    padding: 36px 40px;
+    border-radius: 20px;
+    background: linear-gradient(
+        145deg,
+        rgba(42,39,91,.91),
+        rgba(13,23,53,.97)
+    );
+    border: 1px solid rgba(145,125,255,.35);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 22px 65px rgba(0,0,0,.40);
+}
+
+/* CARD HEADER */
+
+.card-header {
+    text-align: center;
+    margin-bottom: 27px;
+}
+
+.card-logo {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    border-radius: 18px;
+    font-size: 34px;
+    background: linear-gradient(135deg,#7044dc,#168fce);
+    box-shadow: 0 8px 25px rgba(105,70,220,.35);
+}
+
+.project-name {
+    font-size: 15px;
+    font-weight: 750;
+    line-height: 1.5;
+    letter-spacing: 1px;
+}
+
+.project-name span {
+    background: linear-gradient(90deg,#72dfff,#9d83ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.heading {
+    margin-top: 23px;
+}
+
+.heading h1 {
+    font-size: 25px;
+    color: #fff;
+    margin-bottom: 8px;
+}
+
+.heading p {
+    color: #aab6d5;
+    font-size: 12px;
+}
+
+/* FORM */
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #dce3f8;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.form-group input {
+    width: 100%;
+    height: 46px;
+    padding: 0 48px 0 14px;
+    border-radius: 9px;
+    border: 1px solid rgba(145,125,255,.25);
+    background: rgba(5,12,34,.72);
+    color: #fff;
+    outline: none;
+    font-family: inherit;
+    font-size: 12px;
+    transition: .3s;
+}
+
+.form-group input::placeholder {
+    color: #7785a7;
+}
+
+.form-group input:focus {
+    border-color: #6ddcff;
+    box-shadow: 0 0 13px rgba(63,184,238,.16);
+}
+
+.toggle-password {
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: #8c9aba;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.toggle-password:hover {
+    color: #6ddcff;
+}
+
+/* PASSWORD NOTE */
+
+.password-note {
+    color: #8290b2;
+    font-size: 10px;
+    margin-top: 7px;
+}
+
+/* SUBMIT BUTTON */
+
+.register-btn {
+    width: 100%;
+    height: 47px;
+    margin-top: 5px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(110deg,#7044dc,#168fce);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 7px 20px rgba(104,70,220,.28);
+    transition: .3s;
+}
+
+.register-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(104,70,220,.43);
+}
+
+/* STATUS MESSAGES */
+
+.message {
+    display: none;
+    padding: 12px;
+    margin-top: 15px;
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.error-message {
+    color: #ff9aaa;
+    background: rgba(160,40,70,.15);
+    border: 1px solid rgba(255,100,125,.30);
+}
+
+.success-message {
+    color: #6ee7bd;
+    background: rgba(25,125,105,.13);
+    border: 1px solid rgba(71,211,175,.30);
+}
+
+/* LOGIN LINK */
+
+.login-link {
+    text-align: center;
+    margin-top: 22px;
+    color: #aab6d5;
+    font-size: 12px;
+}
+
+.login-link a {
+    color: #6ddcff;
+    text-decoration: none;
+    font-weight: 650;
+}
+
+.login-link a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+.footer {
+    text-align: center;
+    color: #7483a9;
+    font-size: 10px;
+    margin-top: 23px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+    .navbar {
+        flex-direction: column;
+        padding: 15px;
+    }
+
+    .nav-links {
+        justify-content: center;
+    }
+}
+
+@media(max-width:500px) {
+    .register-card {
+        padding: 30px 22px;
+    }
+
+    .nav-links {
+        gap: 3px;
+    }
+
+    .nav-btn {
+        padding: 9px;
+        font-size: 11px;
+    }
+
+    .brand-text {
+        font-size: 11px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION BAR -->
+
+<header class="navbar">
+
+    <div class="brand">
+        <div class="brand-logo">🛰️</div>
+        <div class="brand-text">
+            QUANTUM SATELLITE<br>
+            <span>IMAGE CLASSIFIER</span>
+        </div>
+    </div>
+
+    <nav class="nav-links">
+        <a href="login.html" class="nav-btn">⇥ Login</a>
+        <a href="dashboard.html" class="nav-btn">▦ Dashboard</a>
+
+        <button type="button" class="nav-btn" onclick="goBack()">
+            ← Back
+        </button>
+
+        <button type="button" class="nav-btn" onclick="refreshPage()">
+            ⟳ Refresh
+        </button>
+
+        <a href="profile.html" class="nav-btn"> 👤Profile</a>
+    </nav>
+
+</header>
+
+<!-- REGISTRATION SECTION -->
+
+<main class="main-container">
+
+    <section class="register-card">
+
+        <div class="card-header">
+
+            <div class="card-logo">🛰️</div>
+
+            <div class="project-name">
+                QUANTUM SATELLITE<br>
+                <span>IMAGE CLASSIFIER</span>
+            </div>
+
+            <div class="heading">
+                <h1>Create Your Account</h1>
+                <p>Register to access the classification platform</p>
+            </div>
+
+        </div>
+
+        <form id="registerForm">
+
+            <div class="form-group">
+                <label for="fullname">Full Name</label>
+                <input
+                    type="text"
+                    id="fullname"
+                    placeholder="Enter your full name"
+                    autocomplete="name"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email address"
+                    autocomplete="email"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+
+                <div class="input-wrapper">
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Create a password"
+                        minlength="8"
+                        autocomplete="new-password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="toggle-password"
+                        onclick="togglePassword('password',this)"
+                    >Show</button>
+                </div>
+
+                <p class="password-note">
+                    Password must contain at least 8 characters.
+                </p>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+
+                <div class="input-wrapper">
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="Re-enter your password"
+                        autocomplete="new-password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="toggle-password"
+                        onclick="togglePassword('confirmPassword',this)"
+                    >Show</button>
+                </div>
+            </div>
+
+            <button type="submit" class="register-btn">
+                Create Account →
+            </button>
+
+            <div class="message error-message" id="errorMessage"></div>
+            <div class="message success-message" id="successMessage"></div>
+
+        </form>
+
+        <div class="login-link">
+            Already have an account?
+            <a href="login.html">Login </a>
+        </div>
+
+        <div class="footer">
+            © Quantum Satellite Image Classifier
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+
+/* BACK BUTTON */
+
+function goBack() {
+    if (window.history.length > 1) {
+        window.history.back();
+    } else {
+        window.location.href = "login.html";
+    }
+}
+
+/* REFRESH BUTTON */
+
+function refreshPage() {
+    window.location.reload();
+}
+
+/* SHOW AND HIDE PASSWORD */
+
+function togglePassword(inputId, button) {
+    const input = document.getElementById(inputId);
+
+    if (input.type === "password") {
+        input.type = "text";
+        button.textContent = "Hide";
+    } else {
+        input.type = "password";
+        button.textContent = "Show";
+    }
+}
+
+/* REGISTRATION VALIDATION */
+
+document.getElementById("registerForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const fullname = document.getElementById("fullname").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+
+    const errorMessage = document.getElementById("errorMessage");
+    const successMessage = document.getElementById("successMessage");
+
+    errorMessage.style.display = "none";
+    successMessage.style.display = "none";
+
+    if (!fullname || !email || !password || !confirmPassword) {
+        showError("Please complete all required fields.");
+        return;
+    }
+
+    if (password.length < 8) {
+        showError("Password must contain at least 8 characters.");
+        return;
+    }
+
+    if (password !== confirmPassword) {
+        showError("Password and Confirm Password do not match.");
+        return;
+    }
+
+    successMessage.textContent =
+        "Your registration details are valid. Account creation is not connected to the backend yet.";
+
+    successMessage.style.display = "block";
+
+    this.reset();
+
+});
+
+function showError(message) {
+    const errorMessage = document.getElementById("errorMessage");
+    errorMessage.textContent = message;
+    errorMessage.style.display = "block";
+}
+
+</script>
+
+</body>
+</html>
