@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quantum Satellite Image Classifier</title>
+    <title>Login | Quantum Satellite Image Classifier</title>
 
     <style>
         * {
@@ -23,16 +23,15 @@
             color: white;
         }
 
-        /* TOP NAVIGATION BAR */
+        /* NAVIGATION BAR */
 
         .navbar {
             width: 100%;
-            height: 75px;
+            min-height: 75px;
             padding: 0 5%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-
             background: rgba(7, 13, 35, 0.8);
             backdrop-filter: blur(15px);
             border-bottom: 1px solid rgba(50, 190, 255, 0.25);
@@ -45,18 +44,23 @@
             gap: 15px;
         }
 
+        .brand {
+            font-size: 17px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #22e2f5;
+            text-decoration: none;
+        }
+
         .nav-btn {
             display: flex;
             align-items: center;
             gap: 8px;
             padding: 11px 17px;
-
             border: 1px solid transparent;
             border-radius: 9px;
-
             background: transparent;
             color: #cbd5e1;
-
             font-size: 14px;
             font-weight: 600;
             text-decoration: none;
@@ -72,20 +76,12 @@
             box-shadow: 0 0 15px rgba(34, 211, 238, 0.1);
         }
 
-        .nav-icon {
-            font-size: 17px;
-        }
-
-        /* BACK BUTTON */
-
         .back-btn {
             padding: 11px 22px;
-            border: 1px solid #526caa;
+            border: 1px solid transparent;
             border-radius: 9px;
-
-            background: linear-gradient(110deg, #283c78, #174f83);
-            color: white;
-
+            background: transparent;
+            color: #cbd5e1;
             font-size: 14px;
             font-weight: 600;
             cursor: pointer;
@@ -95,44 +91,41 @@
         .back-btn:hover {
             background: linear-gradient(110deg, #536dfe, #08c8e8);
             border-color: #22d3ee;
+            color: white;
             transform: translateY(-2px);
         }
 
-        /* MAIN CONTENT */
+        /* MAIN CONTAINER */
 
         .container {
             width: 100%;
-            max-width: 1150px;
+            max-width: 1200px;
             min-height: calc(100vh - 75px);
             margin: auto;
-            padding: 50px 25px;
-
+            padding: 45px 25px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 65px;
         }
 
-        /* LOGIN BOX */
+        /* LOGIN SECTION */
 
         .login-section {
-            width: 420px;
+            width: 430px;
             flex-shrink: 0;
-            padding: 45px 38px;
-
-            background: rgba(15, 25, 58, 0.75);
+            padding: 38px 38px;
+            background: rgba(15, 25, 58, 0.78);
             backdrop-filter: blur(20px);
-
             border: 1px solid rgba(72, 190, 255, 0.45);
             border-radius: 22px;
-
             box-shadow:
                 0 0 25px rgba(0, 183, 255, 0.12),
                 0 20px 60px rgba(0, 0, 0, 0.4);
         }
 
         .login-section h2 {
-            font-size: 32px;
+            font-size: 30px;
             text-align: center;
             margin-bottom: 10px;
         }
@@ -140,29 +133,61 @@
         .subtitle {
             text-align: center;
             color: #aab9df;
-            font-size: 15px;
-            margin-bottom: 38px;
+            font-size: 14px;
+            margin-bottom: 27px;
         }
 
+        /* FORM TABS */
+
+        .form-tabs {
+            display: flex;
+            padding: 5px;
+            margin-bottom: 28px;
+            background: rgba(5, 12, 35, 0.8);
+            border: 1px solid #344d80;
+            border-radius: 10px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 11px;
+            border: none;
+            border-radius: 8px;
+            background: transparent;
+            color: #aab9df;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .tab-btn.active {
+            color: white;
+            background: linear-gradient(100deg, #536dfe, #287cf5, #08c8e8);
+            box-shadow: 0 4px 15px rgba(27, 148, 255, 0.2);
+        }
+
+        /* INPUT FIELDS */
+
         .input-group {
-            margin-bottom: 23px;
+            margin-bottom: 19px;
         }
 
         .input-group label {
             display: block;
-            margin-bottom: 10px;
+            margin-bottom: 9px;
             color: #d6e5ff;
             font-size: 14px;
         }
 
         .input-group input {
             width: 100%;
-            padding: 15px 16px;
+            padding: 14px 15px;
             background: rgba(5, 12, 35, 0.8);
             border: 1px solid #344d80;
             border-radius: 10px;
             color: white;
-            font-size: 15px;
+            font-size: 14px;
             outline: none;
             transition: 0.3s;
         }
@@ -176,21 +201,20 @@
             box-shadow: 0 0 14px rgba(22, 217, 245, 0.25);
         }
 
+        /* SUBMIT BUTTON */
+
         .login-btn {
             width: 100%;
-            padding: 15px;
-            margin-top: 12px;
+            padding: 14px;
+            margin-top: 8px;
             border: none;
             border-radius: 10px;
-
             background: linear-gradient(100deg, #536dfe, #287cf5, #08c8e8);
             color: white;
-
-            font-size: 17px;
+            font-size: 16px;
             font-weight: 700;
             cursor: pointer;
             transition: 0.3s;
-
             box-shadow: 0 6px 22px rgba(27, 148, 255, 0.3);
         }
 
@@ -199,24 +223,51 @@
             box-shadow: 0 10px 30px rgba(0, 201, 255, 0.4);
         }
 
-        .register-link {
+        .login-btn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .message {
+            display: none;
+            margin-top: 16px;
+            padding: 11px;
+            border-radius: 8px;
+            font-size: 13px;
             text-align: center;
-            margin-top: 28px;
-            color: #aab9df;
-            font-size: 14px;
+            line-height: 1.5;
         }
 
-        .register-link a {
-            color: #22e2f5;
-            text-decoration: none;
-            font-weight: 700;
+        .message.success {
+            display: block;
+            color: #8affc1;
+            background: rgba(25, 180, 100, 0.12);
+            border: 1px solid rgba(25, 180, 100, 0.35);
         }
 
-        /* PROJECT NAME */
+        .message.error {
+            display: block;
+            color: #ffaaaa;
+            background: rgba(255, 60, 60, 0.1);
+            border: 1px solid rgba(255, 80, 80, 0.3);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* PROJECT TITLE */
 
         .project-section {
             flex: 1;
             text-align: center;
+        }
+
+        .project-icon {
+            font-size: 55px;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 18px rgba(34, 211, 238, 0.4));
         }
 
         .project-section h1 {
@@ -237,31 +288,47 @@
         .project-line {
             width: 120px;
             height: 4px;
-            margin: 30px auto 0;
+            margin: 28px auto 0;
             border-radius: 10px;
             background: linear-gradient(90deg, #22d3ee, #6578ff, #b36aff);
             box-shadow: 0 0 18px rgba(34, 211, 238, 0.5);
         }
 
-        /* RESPONSIVE */
+        .project-description {
+            max-width: 480px;
+            margin: 25px auto 0;
+            color: #aab9df;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        /* RESPONSIVE DESIGN */
 
         @media (max-width: 850px) {
             .container {
                 flex-direction: column-reverse;
-                gap: 45px;
+                gap: 40px;
             }
 
             .login-section {
                 width: 100%;
-                max-width: 420px;
+                max-width: 430px;
             }
 
             .project-section h1 {
                 font-size: 38px;
             }
+        }
 
+        @media (max-width: 520px) {
             .navbar {
-                padding: 0 15px;
+                padding: 12px;
+                gap: 10px;
+                flex-wrap: wrap;
+            }
+
+            .brand {
+                font-size: 13px;
             }
 
             .nav-left {
@@ -269,27 +336,8 @@
             }
 
             .nav-btn {
-                padding: 9px;
-                font-size: 12px;
-            }
-        }
-
-        @media (max-width: 520px) {
-            .navbar {
-                height: auto;
-                min-height: 70px;
-                flex-wrap: wrap;
-                gap: 10px;
-                padding: 12px;
-            }
-
-            .nav-left {
-                flex-wrap: wrap;
-            }
-
-            .nav-btn {
-                font-size: 11px;
                 padding: 8px;
+                font-size: 12px;
             }
 
             .back-btn {
@@ -297,11 +345,15 @@
             }
 
             .login-section {
-                padding: 32px 24px;
+                padding: 30px 23px;
             }
 
             .project-section h1 {
                 font-size: 29px;
+            }
+
+            .project-description {
+                font-size: 13px;
             }
         }
     </style>
@@ -315,16 +367,12 @@
 
         <div class="nav-left">
 
-            <a href="profile.html" class="nav-btn">
-                <span class="nav-icon">👤</span> Profile
+            <a href="#" class="brand">
+                🛰️ QUANTUM SATELLITE
             </a>
 
             <a href="login.html" class="nav-btn active">
-                <span class="nav-icon">⌂</span> Login
-            </a>
-
-            <a href="register.html" class="nav-btn">
-                <span class="nav-icon">✚</span> Register
+                Login
             </a>
 
         </div>
@@ -339,51 +387,160 @@
 
     <main class="container">
 
-        <!-- LOGIN BOX -->
+        <!-- LOGIN AND REGISTRATION CARD -->
 
         <section class="login-section">
 
-            <h2>Welcome Back</h2>
-            <p class="subtitle">Sign in to continue</p>
+            <h2 id="formHeading">Welcome Back</h2>
+
+            <p class="subtitle" id="formSubtitle">
+                Sign in to continue to your account
+            </p>
+
+            <!-- FORM TABS -->
+
+            <div class="form-tabs">
+
+                <button
+                    type="button"
+                    class="tab-btn active"
+                    id="loginTab"
+                    onclick="showLogin()">
+                    Login
+                </button>
+
+                <button
+                    type="button"
+                    class="tab-btn"
+                    id="registerTab"
+                    onclick="showRegister()">
+                    Create Account
+                </button>
+
+            </div>
+
+            <!-- LOGIN FORM -->
 
             <form id="loginForm">
 
                 <div class="input-group">
-                    <label for="email">Email Address</label>
+
+                    <label for="loginEmail">
+                        Email Address
+                    </label>
+
                     <input
                         type="email"
-                        id="email"
+                        id="loginEmail"
                         placeholder="Enter your email"
-                        required
-                    >
+                        autocomplete="email"
+                        required>
+
                 </div>
 
                 <div class="input-group">
-                    <label for="password">Password</label>
+
+                    <label for="loginPassword">
+                        Password
+                    </label>
+
                     <input
                         type="password"
-                        id="password"
+                        id="loginPassword"
                         placeholder="Enter your password"
-                        required
-                    >
+                        autocomplete="current-password"
+                        required>
+
                 </div>
 
-                <button type="submit" class="login-btn">
+                <button type="submit" class="login-btn" id="loginButton">
                     Login
                 </button>
 
+                <div id="loginMessage" class="message"></div>
+
             </form>
 
-            <div class="register-link">
-                Don't have an account?
-                <a href="register.html">Register</a>
-            </div>
+            <!-- CREATE ACCOUNT FORM -->
+
+            <form id="registerForm" class="hidden">
+
+                <div class="input-group">
+
+                    <label for="registerName">
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="registerName"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                        required>
+
+                </div>
+
+                <div class="input-group">
+
+                    <label for="registerEmail">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="registerEmail"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required>
+
+                </div>
+
+                <div class="input-group">
+
+                    <label for="registerPassword">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="registerPassword"
+                        placeholder="Create a password (minimum 8 characters)"
+                        autocomplete="new-password"
+                        minlength="8"
+                        required>
+
+                </div>
+
+                <div class="input-group">
+
+                    <label for="confirmPassword">
+                        Confirm Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="Confirm your password"
+                        autocomplete="new-password"
+                        required>
+
+                </div>
+
+                <button type="submit" class="login-btn" id="registerButton">
+                    Create Account
+                </button>
+
+                <div id="registerMessage" class="message"></div>
+
+            </form>
 
         </section>
 
-        <!-- PROJECT NAME -->
+        <!-- PROJECT TITLE -->
 
         <section class="project-section">
+
+            <div class="project-icon">🛰️</div>
 
             <h1>
                 QUANTUM<br>
@@ -393,37 +550,313 @@
 
             <div class="project-line"></div>
 
+            <p class="project-description">
+                An intelligent satellite image classification
+                system integrating Classical Machine Learning
+                and Quantum Machine Learning techniques.
+            </p>
+
         </section>
 
     </main>
 
     <script>
 
-        // LOGIN FORM
+        // FASTAPI BACKEND URL
 
-        document.getElementById("loginForm").addEventListener("submit", function(event) {
+        const API_URL = "http://127.0.0.1:8000/auth";
+
+        // SWITCH TO LOGIN
+
+        function showLogin() {
+
+            document.getElementById("loginForm").classList.remove("hidden");
+            document.getElementById("registerForm").classList.add("hidden");
+
+            document.getElementById("loginTab").classList.add("active");
+            document.getElementById("registerTab").classList.remove("active");
+
+            document.getElementById("formHeading").textContent = "Welcome Back";
+
+            document.getElementById("formSubtitle").textContent =
+                "Sign in to continue to your account";
+
+            clearMessages();
+        }
+
+        // SWITCH TO REGISTRATION
+
+        function showRegister() {
+
+            document.getElementById("loginForm").classList.add("hidden");
+            document.getElementById("registerForm").classList.remove("hidden");
+
+            document.getElementById("loginTab").classList.remove("active");
+            document.getElementById("registerTab").classList.add("active");
+
+            document.getElementById("formHeading").textContent =
+                "Create Account";
+
+            document.getElementById("formSubtitle").textContent =
+                "Register to access the classification system";
+
+            clearMessages();
+        }
+
+        // CLEAR MESSAGES
+
+        function clearMessages() {
+
+            const messages = [
+                "loginMessage",
+                "registerMessage"
+            ];
+
+            messages.forEach(id => {
+
+                const element = document.getElementById(id);
+
+                element.textContent = "";
+                element.className = "message";
+
+            });
+        }
+
+        // DISPLAY MESSAGE
+
+        function showMessage(elementId, message, type) {
+
+            const element = document.getElementById(elementId);
+
+            element.textContent = message;
+            element.className = "message " + type;
+        }
+
+        // LOGIN API CONNECTION
+
+        document.getElementById("loginForm")
+            .addEventListener("submit", async function(event) {
 
             event.preventDefault();
 
-            const email = document.getElementById("email").value.trim();
-            const password = document.getElementById("password").value.trim();
+            const email = document.getElementById("loginEmail").value.trim();
+            const password = document.getElementById("loginPassword").value;
 
-            if (email === "" || password === "") {
-                alert("Please enter email and password.");
+            const button = document.getElementById("loginButton");
+
+            button.disabled = true;
+            button.textContent = "Signing In...";
+
+            clearMessages();
+
+            try {
+
+                const response = await fetch(`${API_URL}/login`, {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        email: email,
+                        password: password
+                    })
+
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        data.detail || "Login failed. Please check your details."
+                    );
+
+                }
+
+                if (!data.user) {
+                    throw new Error("Invalid response received from the server.");
+                }
+
+                // STORE USER DETAILS (NOT PASSWORD)
+
+                localStorage.setItem(
+                    "loggedInUser",
+                    JSON.stringify(data.user)
+                );
+
+                showMessage(
+                    "loginMessage",
+                    "Login successful! Redirecting to dashboard...",
+                    "success"
+                );
+
+                setTimeout(function() {
+
+                    window.location.href = "dashboard.html";
+
+                }, 1000);
+
+            } catch (error) {
+
+                showMessage(
+                    "loginMessage",
+                    error.message || "Unable to connect to the backend.",
+                    "error"
+                );
+
+            } finally {
+
+                button.disabled = false;
+                button.textContent = "Login";
+
+            }
+
+        });
+
+        // REGISTRATION API CONNECTION
+
+        document.getElementById("registerForm")
+            .addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const fullName = document.getElementById("registerName").value.trim();
+
+            const email = document.getElementById("registerEmail").value.trim();
+
+            const password = document.getElementById("registerPassword").value;
+
+            const confirmPassword =
+                document.getElementById("confirmPassword").value;
+
+            const button = document.getElementById("registerButton");
+
+            clearMessages();
+
+            if (fullName.length < 2) {
+
+                showMessage(
+                    "registerMessage",
+                    "Please enter a valid full name.",
+                    "error"
+                );
+
                 return;
             }
 
-            alert("Login authentication is not connected yet.");
+            if (password.length < 8) {
+
+                showMessage(
+                    "registerMessage",
+                    "Password must contain at least 8 characters.",
+                    "error"
+                );
+
+                return;
+            }
+
+            if (password !== confirmPassword) {
+
+                showMessage(
+                    "registerMessage",
+                    "Passwords do not match.",
+                    "error"
+                );
+
+                return;
+            }
+
+            button.disabled = true;
+            button.textContent = "Creating Account...";
+
+            try {
+
+                const response = await fetch(`${API_URL}/register`, {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        full_name: fullName,
+                        email: email,
+                        password: password
+                    })
+
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        data.detail || "Account registration failed."
+                    );
+
+                }
+
+                showMessage(
+                    "registerMessage",
+                    "Account created successfully! Please login.",
+                    "success"
+                );
+
+                // SWITCH TO LOGIN AFTER REGISTRATION
+
+                document.getElementById("loginEmail").value = email;
+
+                document.getElementById("registerForm").reset();
+
+                setTimeout(function() {
+
+                    showLogin();
+
+                    document.getElementById("loginEmail").value = email;
+
+                    showMessage(
+                        "loginMessage",
+                        "Your account is ready. Please login.",
+                        "success"
+                    );
+
+                }, 1200);
+
+            } catch (error) {
+
+                showMessage(
+                    "registerMessage",
+                    error.message || "Unable to connect to the backend.",
+                    "error"
+                );
+
+            } finally {
+
+                button.disabled = false;
+                button.textContent = "Create Account";
+
+            }
+
         });
 
         // BACK BUTTON
 
         function goBack() {
+
             if (window.history.length > 1) {
+
                 window.history.back();
+
             } else {
-                window.location.href = "index.html";
+
+                window.location.href = "../index.html";
+
             }
+
         }
 
     </script>

@@ -10,200 +10,199 @@ warnings.filterwarnings("ignore")
 
 import evaluation
 from prediction import predict_all_images, predict_satellite_image
+
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from PIL import Image
 
+# DATABASE IMPORT
+from database import create_tables
 
-# 1. PROJECT TITLE
-print(" =============== QUANTUM SATELLITE IMAGE CLASSIFIER ===============" )
-print("\n All packages installed successfully!")
+# AUTHENTICATION IMPORT
+from routes.auth_routes import router as auth_routes
 
-# 3. FOLDER SETTINGS
 
-BACKEND_FOLDER = os.path.dirname(os.path.abspath(__file__))
-UPLOAD_FOLDER = os.path.join(BACKEND_FOLDER, "uploads")
-RESULTS_FOLDER = os.path.join(BACKEND_FOLDER, "results")
-RESULTS_FILE = os.path.join(RESULTS_FOLDER, "predictions.csv")
+# PROJECT DIRECTORIES
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+UPLOAD_FOLDER = os.path.join(BASE_DIR, "uploads")
+RESULT_FOLDER = os.path.join(BASE_DIR, "results")
+MODEL_FOLDER = os.path.join(BASE_DIR, "models")
 
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
-os.makedirs(RESULTS_FOLDER, exist_ok=True)
+os.makedirs(RESULT_FOLDER, exist_ok=True)
+os.makedirs(MODEL_FOLDER, exist_ok=True)
 
-ALLOWED_EXTENSIONS = {".jpg", ".jpeg", ".png", ".tif", ".tiff"}
 
-# 4. MODEL EVALUATION
+# DATABASE INITIALIZATION
+create_tables()
 
-print("MODEL ACCURACY AND EVALUATION")
-print("\nModel evaluation completed successfully!")
 
-# 5. PREDICTION - 2 IMAGES FROM EACH CLASS
+# PROJECT TITLE
+print("QUANTUM SATELLITE IMAGE CLASSIFIER")
 
-print("SATELLITE IMAGE PREDICTION")
 
-print("\nClasses:")
-print("1. Forest")
-print("2. Highway")
-print("3. Industrial")
-print("4. PermanentCrop")
-print("5. River")
-
-print("\nSelecting 2 images from each class")
-print("Maximum images: 10")
-
+# MODEL EVALUATION
+print("\nMODEL EVALUATION")
 
 try:
-    if os.path.exists(RESULTS_FILE):
+    evaluation.evaluate_models()
+except Exception as error:
+    print("Model evaluation error:", error)
 
-        with open(RESULTS_FILE, "r", newline="", encoding="utf-8") as file:
 
-            reader = csv.DictReader(file)
+# PREDICTION RESULTS
+print("\nPREDICTION RESULTS")
 
-            count = 0
+try:
+    predict_all_images()
+except Exception as error:
+    print("Prediction error:", error)
 
-            for row in reader:
 
-                count += 1
-
-                image_name = row["Image"]
-                actual_class = row["Actual_Class"]
-                classical_prediction = row["Classical_SVM"]
-                quantum_prediction = row["Quantum_SVM"]
-
-                # Check Classical SVM result
-                if actual_class.strip().lower() == classical_prediction.strip().lower():
-                    classical_result = "Correct"
-                else:
-                    classical_result = "Incorrect"
-
-                # Check Quantum SVM result
-                if actual_class.strip().lower() == quantum_prediction.strip().lower():
-                    quantum_result = "Correct"
-                else:
-                    quantum_result = "Incorrect"
-
-                print("\nImage:", image_name)
-                print("\nActual Class:", actual_class)
-                print("Classical SVM Prediction:", classical_prediction)
-                print("Quantum SVM Prediction:", quantum_prediction)
-                print("\nClassical SVM Result:", classical_result)
-                print("Quantum SVM Result:", quantum_result)        
-
-        print("\nPrediction results saved in:")
-        print(RESULTS_FILE)
-
-    else:
-        print("\nPrediction results file not found!")
-
-except Exception as e:
-    print("\nPrediction Error:", str(e))
-
-# 6. FASTAPI APPLICATION
-
-app = FastAPI(
-    title="Quantum Satellite Image Classifier",
-    description="Satellite Image Classification using Classical SVM and Quantum SVM",
-    version="1.0"
+# READ PREDICTION CSV
+PREDICTION_CSV = os.path.join(
+    RESULT_FOLDER,
+    "predictions.csv"
 )
 
+if os.path.exists(PREDICTION_CSV):
+
+    with open(PREDICTION_CSV, "r", newline="") as file:
+        reader = csv.reader(file)
+
+        for row in reader:
+            print(row)
+
+
+# FASTAPI APPLICATION
+app = FastAPI(
+    title="QUANTUM SATELLITE IMAGE CLASSIFIER",
+    description="Satellite image classification using Classical SVM and Quantum SVM.",
+    version="1.0.0"
+)
+
+
+# CORS CONFIGURATION
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
-    allow_credentials=True,
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"]
 )
 
 
-# 7. HOME API
+# CONNECT AUTHENTICATION ROUTER
+app.include_router(auth_routes)
 
+
+# HOME API
 @app.get("/")
 def home():
 
     return {
-        "message": "Welcome to Quantum Satellite Image Classifier",
-        "status": "Backend is running",
-        "models": [
-            "Classical SVM",
-            "Quantum SVM"
-        ]
+        "status": "success",
+        "message": "Quantum Satellite Image Classifier Backend is Running"
     }
 
-# 8. HEALTH CHECK API
 
+# HEALTH API
 @app.get("/health")
 def health_check():
 
     return {
         "status": "healthy",
-        "message": "Quantum Satellite Image Classifier API is working"
+        "message": "Backend is working successfully"
     }
 
-# 9. IMAGE PREDICTION API
 
+# IMAGE PREDICTION API
 @app.post("/predict")
 async def predict_image(file: UploadFile = File(...)):
-    
-    file_extension = os.path.splitext(file.filename or "")[1].lower()
 
-    if file_extension not in ALLOWED_EXTENSIONS:
+    allowed_extensions = [
+        ".jpg",
+        ".jpeg",
+        ".png",
+        ".tif",
+        ".tiff"
+    ]
 
+    extension = os.path.splitext(file.filename)[1].lower()
+
+    if extension not in allowed_extensions:
         raise HTTPException(
             status_code=400,
-            detail="Invalid image format. Upload JPG, JPEG, PNG or TIFF."
+            detail="Unsupported image format"
         )
 
-    image_name = f"{uuid.uuid4().hex}{file_extension}"
-    image_path = os.path.join(UPLOAD_FOLDER, image_name)
+    unique_filename = f"{uuid.uuid4().hex}{extension}"
+
+    image_path = os.path.join(
+        UPLOAD_FOLDER,
+        unique_filename
+    )
 
     try:
-        # Save uploaded image
+
         with open(image_path, "wb") as buffer:
             shutil.copyfileobj(file.file, buffer)
 
-        # Verify image
+        # VALIDATE IMAGE
         try:
             with Image.open(image_path) as image:
                 image.verify()
 
         except Exception:
-
             raise HTTPException(
                 status_code=400,
-                detail="Uploaded file is not a valid image."
+                detail="Uploaded file is not a valid image"
             )
 
-        # Predict using both models
-        classical_prediction, quantum_prediction = (
-            predict_satellite_image(image_path)
+        # CLASSICAL SVM PREDICTION
+        classical_prediction = predict_satellite_image(
+            image_path,
+            model_type="classical"
+        )
+
+        # QUANTUM SVM PREDICTION
+        quantum_prediction = predict_satellite_image(
+            image_path,
+            model_type="quantum"
         )
 
         return {
             "status": "success",
             "image_name": file.filename,
             "actual_class": "Not available for uploaded image",
-            "classical_svm_prediction": str(classical_prediction),
-            "quantum_svm_prediction": str(quantum_prediction)
+            "classical_svm_prediction": classical_prediction,
+            "quantum_svm_prediction": quantum_prediction
         }
 
     except HTTPException:
         raise
 
-    except Exception as e:
+    except Exception as error:
+
         raise HTTPException(
             status_code=500,
-            detail=f"Prediction failed: {str(e)}"
+            detail=f"Prediction failed: {str(error)}"
         )
 
     finally:
-        await file.close()
+
+        file.file.close()
 
         if os.path.exists(image_path):
             os.remove(image_path)
 
-# 10. START BACKEND SERVER
-if __name__ == "__main__":
-    print("\nBackend Server Starting")
-    print("API URL: http://127.0.0.1:8000")
-    print("API Documentation: http://127.0.0.1:8000/docs")
 
-    uvicorn.run(app,host="127.0.0.1",port=8000)
+# RUN BACKEND
+if __name__ == "__main__":
+
+    uvicorn.run(
+        app,
+        host="127.0.0.1",
+        port=8000
+    )

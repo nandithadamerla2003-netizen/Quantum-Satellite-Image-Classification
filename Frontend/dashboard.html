@@ -121,10 +121,15 @@ body {
 
 .sidebar-bottom {
     margin-top: auto;
-    padding: 16px;
+    padding-top: 22px;
+}
+
+.status-card {
+    padding: 15px;
     border: 1px solid rgba(71,211,175,0.22);
     background: rgba(25,125,105,0.12);
     border-radius: 12px;
+    margin-bottom: 12px;
 }
 
 .status-heading {
@@ -149,12 +154,31 @@ body {
     box-shadow: 0 0 10px #37d9a2;
 }
 
+.logout-btn {
+    width: 100%;
+    padding: 11px;
+    color: #ffb7c0;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 13px;
+    text-align: left;
+    transition: 0.3s;
+}
+
+.logout-btn:hover {
+    background: rgba(255,70,100,0.12);
+    border-color: rgba(255,100,120,0.3);
+    color: #ffffff;
+}
+
 /* MAIN CONTENT */
 
 .main-content {
     flex: 1;
     min-width: 0;
-    padding: 25px 32px 35px;
+    padding: 25px 35px 40px;
 }
 
 .topbar {
@@ -198,24 +222,76 @@ body {
     box-shadow: 0 5px 18px rgba(104,70,220,0.35);
 }
 
-.page-heading {
-    margin: 29px 0 24px;
+/* WELCOME SECTION */
+
+.welcome-section {
+    margin: 32px 0 25px;
 }
 
-.page-heading h1 {
-    font-size: 27px;
-    margin-bottom: 8px;
+.welcome-section h1 {
+    font-size: 29px;
     color: #ffffff;
+    margin-bottom: 9px;
 }
 
-.page-heading p {
-    color: #a1acca;
-    font-size: 13px;
+.welcome-section h1 span {
+    color: #6ddcff;
 }
 
-/* PREMIUM GLASS CARDS */
+.welcome-section p {
+    color: #aab5d2;
+    font-size: 14px;
+    line-height: 1.7;
+}
 
-.card {
+/* HERO CARD */
+
+.hero-card {
+    position: relative;
+    overflow: hidden;
+    padding: 36px;
+    margin-bottom: 28px;
+    border-radius: 18px;
+    background:
+        radial-gradient(circle at 90% 20%,rgba(39,164,226,0.20),transparent 35%),
+        linear-gradient(115deg,rgba(65,42,135,0.82),rgba(13,39,76,0.95));
+    border: 1px solid rgba(127,139,255,0.35);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+}
+
+.hero-card h2 {
+    font-size: 24px;
+    line-height: 1.5;
+    margin-bottom: 13px;
+    color: white;
+    max-width: 650px;
+}
+
+.hero-card h2 span {
+    color: #6ddcff;
+}
+
+.hero-card p {
+    color: #c0cbea;
+    font-size: 14px;
+    line-height: 1.9;
+    max-width: 750px;
+}
+
+.hero-icon {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+/* CONTENT CARDS */
+
+.section-title {
+    font-size: 18px;
+    color: #ffffff;
+    margin-bottom: 16px;
+}
+
+.content-card {
     background: linear-gradient(
         145deg,
         rgba(42,39,91,0.88),
@@ -223,169 +299,168 @@ body {
     );
     border: 1px solid rgba(145,125,255,0.30);
     backdrop-filter: blur(16px);
-    box-shadow: 0 12px 35px rgba(0,0,0,0.30);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.25);
     border-radius: 15px;
-    padding: 21px;
+    padding: 23px;
     transition: 0.3s;
 }
 
-.card:hover {
-    transform: translateY(-4px);
+.content-card:hover {
+    transform: translateY(-3px);
     border-color: rgba(109,220,255,0.55);
     box-shadow: 0 14px 35px rgba(35,100,190,0.20);
 }
 
-/* STATISTICS */
-
-.stats-grid {
-    display: grid;
-    grid-template-columns: repeat(4,1fr);
-    gap: 17px;
-    margin-bottom: 27px;
+.content-card h3 {
+    color: #ffffff;
+    font-size: 15px;
+    margin-bottom: 11px;
 }
 
-.stat-label {
+.content-card p {
     color: #b0bbd9;
-    font-size: 12px;
-    margin-bottom: 15px;
+    font-size: 13px;
+    line-height: 1.8;
 }
 
-.stat-value {
-    color: #ffffff;
-    font-size: 29px;
-    font-weight: 700;
-    margin-bottom: 7px;
-}
+/* APPLICATION INFORMATION */
 
-.stat-note {
-    color: #6ddcff;
-    font-size: 11px;
-}
-
-.section-title {
-    font-size: 17px;
-    color: #ffffff;
-    margin-bottom: 16px;
-}
-
-/* DATASET CLASSES */
-
-.classes-grid {
-    display: grid;
-    grid-template-columns: repeat(5,1fr);
-    gap: 14px;
-    margin-bottom: 27px;
-}
-
-.class-card {
-    text-align: center;
-    padding: 19px 10px;
-}
-
-.class-icon {
-    font-size: 27px;
-    margin-bottom: 12px;
-}
-
-.class-card h3 {
-    font-size: 12px;
-    color: #e5e9ff;
-    font-weight: 600;
-}
-
-/* MODEL PERFORMANCE */
-
-.models-grid {
+.application-grid {
     display: grid;
     grid-template-columns: repeat(2,1fr);
     gap: 17px;
-    margin-bottom: 27px;
+    margin-bottom: 28px;
 }
 
-.model-card {
-    padding: 23px;
-}
-
-.model-card h3 {
-    font-size: 15px;
-    color: #ffffff;
-    margin-bottom: 16px;
-}
-
-.model-score {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 10px;
-}
-
-.model-score strong {
+.info-icon {
     font-size: 27px;
-    color: #6ddcff;
+    margin-bottom: 13px;
 }
 
-.model-score span {
-    color: #b0bbd9;
-    font-size: 11px;
-}
+/* WORKFLOW */
 
-.progress {
-    height: 8px;
-    background: rgba(255,255,255,0.12);
-    border-radius: 10px;
-    overflow: hidden;
-}
-
-.progress-fill {
-    height: 100%;
-    border-radius: 10px;
-    background: linear-gradient(90deg,#7446e7,#25b9e8);
-}
-
-/* SYSTEM MODULES */
-
-.modules-grid {
+.workflow-grid {
     display: grid;
     grid-template-columns: repeat(3,1fr);
     gap: 16px;
+    margin-bottom: 28px;
 }
 
-.module-card {
-    text-decoration: none;
-    display: block;
-    color: #ffffff;
-    padding: 21px;
+.step-number {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    background: linear-gradient(135deg,#7446e7,#168fce);
+    color: white;
+    font-weight: 700;
+    margin-bottom: 15px;
 }
 
-.module-icon {
-    font-size: 25px;
+/* IMAGE CATEGORIES */
+
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(5,1fr);
+    gap: 13px;
+    margin-bottom: 28px;
+}
+
+.category-card {
+    text-align: center;
+    padding: 20px 10px;
+}
+
+.category-icon {
+    font-size: 28px;
     margin-bottom: 12px;
 }
 
-.module-card h3 {
+.category-card h3 {
+    font-size: 12px;
+    color: #e5e9ff;
+}
+
+/* MODEL INFORMATION */
+
+.model-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 17px;
+    margin-bottom: 30px;
+}
+
+.model-icon {
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+/* BOTTOM CLASSIFICATION LINK */
+
+.classification-banner {
+    padding: 30px;
+    border-radius: 17px;
+    text-align: center;
+    background:
+        radial-gradient(circle at 10% 10%,rgba(114,69,232,0.30),transparent 40%),
+        linear-gradient(110deg,rgba(32,37,91,0.95),rgba(10,54,85,0.95));
+    border: 1px solid rgba(85,188,255,0.42);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.25);
+}
+
+.classification-banner h2 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.classification-banner p {
+    font-size: 13px;
+    color: #b9c7e6;
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+
+.start-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 25px;
+    border-radius: 10px;
+    background: linear-gradient(100deg,#536dfe,#287cf5,#08c8e8);
+    color: white;
     font-size: 14px;
-    margin-bottom: 8px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 6px 22px rgba(27,148,255,0.3);
+    transition: 0.3s;
 }
 
-.module-card p {
+.start-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(0,201,255,0.4);
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    color: #8492b5;
     font-size: 11px;
-    color: #b0bbd9;
-    line-height: 1.6;
-}
-
-.module-card:hover h3 {
-    color: #6ddcff;
+    padding-top: 25px;
 }
 
 /* RESPONSIVE */
 
 @media(max-width:1100px) {
-    .stats-grid {
-        grid-template-columns: repeat(2,1fr);
+    .categories-grid {
+        grid-template-columns: repeat(3,1fr);
     }
 
-    .classes-grid {
-        grid-template-columns: repeat(3,1fr);
+    .workflow-grid {
+        grid-template-columns: repeat(2,1fr);
     }
 }
 
@@ -399,6 +474,11 @@ body {
         min-width: 0;
     }
 
+    .nav-links {
+        display: grid;
+        grid-template-columns: repeat(2,1fr);
+    }
+
     .sidebar-bottom {
         margin-top: 20px;
     }
@@ -407,21 +487,37 @@ body {
         padding: 20px 16px;
     }
 
-    .modules-grid {
+    .application-grid,
+    .model-grid,
+    .workflow-grid {
         grid-template-columns: 1fr;
+    }
+
+    .hero-card {
+        padding: 25px;
     }
 }
 
 @media(max-width:500px) {
-    .stats-grid,
-    .models-grid,
-    .classes-grid {
-        grid-template-columns: 1fr;
+    .categories-grid {
+        grid-template-columns: repeat(2,1fr);
     }
 
     .topbar {
         align-items: flex-start;
         flex-direction: column;
+    }
+
+    .welcome-section h1 {
+        font-size: 23px;
+    }
+
+    .hero-card h2 {
+        font-size: 20px;
+    }
+
+    .classification-banner h2 {
+        font-size: 19px;
     }
 }
 </style>
@@ -432,11 +528,14 @@ body {
 <div class="container">
 
     <!-- SIDEBAR -->
+
     <aside class="sidebar">
 
         <div class="brand">
             <div class="logo">🛰️</div>
-            <h2>QUANTUM SATELLITE<br>
+
+            <h2>
+                QUANTUM SATELLITE<br>
                 <span>IMAGE CLASSIFIER</span>
             </h2>
         </div>
@@ -445,208 +544,440 @@ body {
 
         <nav class="nav-links">
 
+            <!-- FIRST: DASHBOARD -->
+
             <a href="dashboard.html" class="active">
-                <span class="nav-icon">▦</span> Dashboard
+                <span class="nav-icon">▦</span>
+                Dashboard
             </a>
 
-            <a href="about.html">
-                <span class="nav-icon">ⓘ</span> About Project
-            </a>
+            <!-- SECOND: CLASSIFICATION -->
 
             <a href="classification.html">
-                <span class="nav-icon">◈</span> Classification
+                <span class="nav-icon">◈</span>
+                Classification
             </a>
 
             <a href="results.html">
-                <span class="nav-icon">▤</span> Results
+                <span class="nav-icon">▤</span>
+                Results
             </a>
 
             <a href="model_comparison.html">
-                <span class="nav-icon">⇄</span> Model Comparison
+                <span class="nav-icon">⇄</span>
+                Model Comparison
             </a>
 
             <a href="evaluation.html">
-                <span class="nav-icon">▥</span> Evaluation
+                <span class="nav-icon">▥</span>
+                Evaluation
+            </a>
+
+            <!-- ABOUT ABOVE PROFILE -->
+
+            <a href="about.html">
+                <span class="nav-icon">ⓘ</span>
+                About Project
             </a>
 
             <a href="profile.html">
-                <span class="nav-icon">👤</span> Profile
+                <span class="nav-icon">👤</span>
+                Profile
             </a>
 
         </nav>
 
         <div class="sidebar-bottom">
-            <div class="status-heading">SYSTEM STATUS</div>
-            <div class="status-line">
-                <span class="status-dot"></span>
-                System Ready
+
+            <div class="status-card">
+                <div class="status-heading">SYSTEM STATUS</div>
+
+                <div class="status-line">
+                    <span class="status-dot"></span>
+                    System Ready
+                </div>
             </div>
+
+            <button class="logout-btn" onclick="logoutUser()">
+                ⇥ Logout
+            </button>
+
         </div>
 
     </aside>
 
     <!-- MAIN CONTENT -->
+
     <main class="main-content">
+
+        <!-- TOP BAR -->
 
         <header class="topbar">
 
             <div class="breadcrumb">
-                <span>Dashboard</span>
+                Main Menu / <span>Dashboard</span>
             </div>
 
             <div class="top-buttons">
-                <button class="top-btn" onclick="goBack()">← Back</button>
-                <button class="top-btn" onclick="refreshPage()">⟳ Refresh</button>
+                <button class="top-btn" onclick="goBack()">
+                    ← Back
+                </button>
+
+                <button class="top-btn" onclick="refreshPage()">
+                    ⟳ Refresh
+                </button>
             </div>
 
         </header>
 
-        <section class="page-heading">
-            <h1>Project Dashboard</h1>
-            <p>Overview of the Quantum Satellite Image Classification System.</p>
-        </section>
+        <!-- WELCOME -->
 
-        <!-- SUMMARY CARDS -->
-        <section class="stats-grid">
+        <section class="welcome-section">
 
-            <div class="card">
-                <div class="stat-label">Total Dataset Images</div>
-                <div class="stat-value">1,500</div>
-                <div class="stat-note">Satellite images</div>
-            </div>
+            <h1>
+                Welcome to Your Dashboard,
+                <span id="userName">User</span>!
+            </h1>
 
-            <div class="card">
-                <div class="stat-label">Supported Classes</div>
-                <div class="stat-value">05</div>
-                <div class="stat-note">Image categories</div>
-            </div>
-
-            <div class="card">
-                <div class="stat-label">Classification Models</div>
-                <div class="stat-value">02</div>
-                <div class="stat-note">Classical and Quantum SVM</div>
-            </div>
-
-            <div class="card">
-                <div class="stat-label">Quantum SVM Accuracy</div>
-                <div class="stat-value">78.33%</div>
-                <div class="stat-note">Best model accuracy</div>
-            </div>
+            <p>
+                Explore the Quantum Satellite Image Classifier
+                and identify different geographical features from satellite images.
+            </p>
 
         </section>
 
-        <!-- DATASET CATEGORIES -->
+        <!-- APPLICATION INTRODUCTION -->
+
+        <section class="hero-card">
+
+            <div class="hero-icon">🛰️</div>
+
+            <h2>
+                Quantum Satellite
+                <span>Image Classification</span>
+            </h2>
+
+            <p>
+                The Quantum Satellite Image Classifier is an intelligent
+                application designed to identify and categorize satellite
+                images automatically. Users can upload a satellite image,
+                and the application analyzes its visual features to predict
+                the category of the image. It uses both Classical Support
+                Vector Machine (SVM) and Quantum Support Vector Machine
+                (QSVM) models to perform image classification and display
+                their predictions.
+            </p>
+
+        </section>
+
+        <!-- WHAT THE APPLICATION DOES -->
+
         <section>
-            <h2 class="section-title">Dataset Categories</h2>
 
-            <div class="classes-grid">
+            <h2 class="section-title">
+                What Does This Application Do?
+            </h2>
 
-                <div class="card class-card">
-                    <div class="class-icon">🌳</div>
+            <div class="application-grid">
+
+                <div class="content-card">
+
+                    <div class="info-icon">📤</div>
+
+                    <h3>Upload Satellite Images</h3>
+
+                    <p>
+                        Users can select and upload satellite images
+                        in supported image formats through the
+                        classification page.
+                    </p>
+
+                </div>
+
+                <div class="content-card">
+
+                    <div class="info-icon">🧠</div>
+
+                    <h3>Intelligent Image Analysis</h3>
+
+                    <p>
+                        The application processes the uploaded image
+                        and uses trained machine learning models
+                        to identify its geographical category.
+                    </p>
+
+                </div>
+
+                <div class="content-card">
+
+                    <div class="info-icon">⚛️</div>
+
+                    <h3>Classical and Quantum Prediction</h3>
+
+                    <p>
+                        The uploaded image is analyzed using both
+                        Classical SVM and Quantum SVM models to
+                        generate classification predictions.
+                    </p>
+
+                </div>
+
+                <div class="content-card">
+
+                    <div class="info-icon">📊</div>
+
+                    <h3>View Classification Results</h3>
+
+                    <p>
+                        Users can view the predicted image categories
+                        and explore model comparison and evaluation
+                        information through the application.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- HOW IT WORKS -->
+
+        <section>
+
+            <h2 class="section-title">
+                How Does the Application Work?
+            </h2>
+
+            <div class="workflow-grid">
+
+                <div class="content-card">
+
+                    <div class="step-number">01</div>
+
+                    <h3>Upload Image</h3>
+
+                    <p>
+                        Select a satellite image from your computer
+                        and upload it through the Classification page.
+                    </p>
+
+                </div>
+
+                <div class="content-card">
+
+                    <div class="step-number">02</div>
+
+                    <h3>Image Processing</h3>
+
+                    <p>
+                        The backend processes the uploaded image
+                        and prepares it for classification using
+                        the trained models.
+                    </p>
+
+                </div>
+
+                <div class="content-card">
+
+                    <div class="step-number">03</div>
+
+                    <h3>Get Predictions</h3>
+
+                    <p>
+                        Classical SVM and Quantum SVM generate
+                        their predictions, which are displayed
+                        to the user.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SUPPORTED IMAGE CATEGORIES -->
+
+        <section>
+
+            <h2 class="section-title">
+                Supported Satellite Image Categories
+            </h2>
+
+            <div class="categories-grid">
+
+                <div class="content-card category-card">
+                    <div class="category-icon">🌳</div>
                     <h3>Forest</h3>
                 </div>
 
-                <div class="card class-card">
-                    <div class="class-icon">🛣️</div>
+                <div class="content-card category-card">
+                    <div class="category-icon">🛣️</div>
                     <h3>Highway</h3>
                 </div>
 
-                <div class="card class-card">
-                    <div class="class-icon">🏭</div>
+                <div class="content-card category-card">
+                    <div class="category-icon">🏭</div>
                     <h3>Industrial</h3>
                 </div>
 
-                <div class="card class-card">
-                    <div class="class-icon">🌾</div>
+                <div class="content-card category-card">
+                    <div class="category-icon">🌾</div>
                     <h3>PermanentCrop</h3>
                 </div>
 
-                <div class="card class-card">
-                    <div class="class-icon">🌊</div>
+                <div class="content-card category-card">
+                    <div class="category-icon">🌊</div>
                     <h3>River</h3>
                 </div>
 
             </div>
+
         </section>
 
-        <!-- MODEL PERFORMANCE -->
+        <!-- CLASSIFICATION MODELS -->
+
         <section>
-            <h2 class="section-title">Model Performance</h2>
 
-            <div class="models-grid">
+            <h2 class="section-title">
+                Machine Learning Models Used
+            </h2>
 
-                <div class="card model-card">
+            <div class="model-grid">
+
+                <div class="content-card">
+
+                    <div class="model-icon">💻</div>
+
                     <h3>Classical SVM</h3>
 
-                    <div class="model-score">
-                        <strong>71.00%</strong>
-                        <span>Accuracy</span>
-                    </div>
+                    <p>
+                        Classical Support Vector Machine is a
+                        machine learning algorithm used to classify
+                        satellite images based on their extracted
+                        image features.
+                    </p>
 
-                    <div class="progress">
-                        <div class="progress-fill" style="width:71%"></div>
-                    </div>
                 </div>
 
-                <div class="card model-card">
+                <div class="content-card">
+
+                    <div class="model-icon">⚛️</div>
+
                     <h3>Quantum SVM</h3>
 
-                    <div class="model-score">
-                        <strong>78.33%</strong>
-                        <span>Accuracy</span>
-                    </div>
+                    <p>
+                        Quantum Support Vector Machine applies
+                        quantum computing concepts for image
+                        classification and is compared with the
+                        classical model.
+                    </p>
 
-                    <div class="progress">
-                        <div class="progress-fill" style="width:78.33%"></div>
-                    </div>
                 </div>
 
             </div>
+
         </section>
 
-        <!-- SYSTEM MODULES -->
-        <section>
-            <h2 class="section-title">System Modules</h2>
+        <!-- BOTTOM CLASSIFICATION LINK -->
 
-            <div class="modules-grid">
+        <section class="classification-banner">
 
-                <a href="classification.html" class="card module-card">
-                    <div class="module-icon">🛰️</div>
-                    <h3>Image Classification</h3>
-                    <p>Upload a satellite image and classify it using the available models.</p>
-                </a>
+            <h2>
+                Ready to Classify a Satellite Image?
+            </h2>
 
-                <a href="model_comparison.html" class="card module-card">
-                    <div class="module-icon">📊</div>
-                    <h3>Model Comparison</h3>
-                    <p>Compare the performance of Classical SVM and Quantum SVM.</p>
-                </a>
+            <p>
+                Start by uploading your satellite image.
+                The application will analyze it using Classical
+                SVM and Quantum SVM and display the predictions.
+            </p>
 
-                <a href="evaluation.html" class="card module-card">
-                    <div class="module-icon">📈</div>
-                    <h3>Model Evaluation</h3>
-                    <p>View model accuracy, precision, recall and F1-score metrics.</p>
-                </a>
+            <a href="classification.html" class="start-btn">
+                🛰️ Start Image Classification
+                <span>→</span>
+            </a>
 
-            </div>
         </section>
+
+        <!-- FOOTER -->
+
+        <footer class="footer">
+
+            Quantum Satellite Image Classifier
+            <br>
+            Intelligent Satellite Image Classification System
+
+        </footer>
 
     </main>
 
 </div>
 
 <script>
-function goBack() {
-    if (window.history.length > 1) {
-        window.history.back();
-    } else {
-        window.location.href = "profile.html";
-    }
+
+// LOGIN CHECK
+
+const currentUser = JSON.parse(
+    localStorage.getItem("loggedInUser") || "null"
+);
+
+if (!currentUser) {
+
+    window.location.replace("login.html");
+
+} else {
+
+    const name =
+        currentUser.full_name ||
+        currentUser.name ||
+        "User";
+
+    document.getElementById("userName").textContent = name;
+
 }
 
-function refreshPage() {
-    window.location.reload();
+// BACK BUTTON
+
+function goBack() {
+
+    if (window.history.length > 1) {
+
+        window.history.back();
+
+    } else {
+
+        window.location.href = "login.html";
+
+    }
+
 }
+
+// REFRESH BUTTON
+
+function refreshPage() {
+
+    window.location.reload();
+
+}
+
+// LOGOUT
+
+function logoutUser() {
+
+    const confirmLogout = confirm(
+        "Are you sure you want to logout?"
+    );
+
+    if (confirmLogout) {
+
+        localStorage.removeItem("loggedInUser");
+
+        window.location.replace("login.html");
+
+    }
+
+}
+
 </script>
 
 </body>
